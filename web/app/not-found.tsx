@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { Button, Container } from "@/components/ui";
+
+export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
 import { LogoMark } from "@/components/Logo";
 
 export default function NotFound() {
