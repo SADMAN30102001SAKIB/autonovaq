@@ -51,17 +51,22 @@ export default function HeroScene({ lang }: { lang: Lang }) {
     io.observe(el);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // Browsers restore the scroll position after a reload; re-measure once that has happened
+    const settle = window.setTimeout(update, 350);
+    window.addEventListener("pageshow", update);
     update();
     return () => {
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pageshow", update);
+      window.clearTimeout(settle);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
-    <section ref={ref} className="force-dark relative h-[230svh]" style={{ ["--p" as string]: 0 }} aria-label={t("Introduction", "পরিচিতি")}>
+    <section ref={ref} data-dark-section className="force-dark relative h-[230svh]" style={{ ["--p" as string]: 0 }} aria-label={t("Introduction", "পরিচিতি")}>
       <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#0b0605]">
         {/* Sky glow from the horizon */}
         <div

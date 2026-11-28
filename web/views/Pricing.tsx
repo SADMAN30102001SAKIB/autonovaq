@@ -1,6 +1,6 @@
 import { ShieldCheck, Clock, Wrench, Handshake, Star } from "@phosphor-icons/react/dist/ssr";
 import PageHero from "@/components/PageHero";
-import { PricingCards, PlanMatrix, CostTable } from "@/components/Pricing";
+import { PricingCards, PlanMatrix, CostTable, FeaturesIncluded } from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
 import { Container, Section, SectionHead } from "@/components/ui";
@@ -51,6 +51,7 @@ export default function Pricing({ lang }: { lang: Lang }) {
       <section className="pb-16 md:pb-24">
         <Container>
           <PricingCards lang={lang} />
+          <FeaturesIncluded lang={lang} />
           <div data-reveal className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {guarantees.map((g, i) => {
               const I = g.icon;

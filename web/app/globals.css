@@ -285,3 +285,12 @@ details[open] .faq-icon { transform: rotate(45deg); }
   0% { border-color: var(--signal); color: var(--fg); background: color-mix(in srgb, var(--signal) 22%, transparent); }
   100% { border-color: var(--line); background: var(--surface); }
 }
+
+/* ---------- Ecosystem hub ---------- */
+.eco-ring { stroke-dashoffset: var(--c); transition: stroke-dashoffset 1600ms var(--ease) 200ms; }
+.is-in .eco-ring { stroke-dashoffset: var(--to); }
+.eco-spin { animation: ecoSpin 60s linear infinite; }
+.eco-spin-rev { animation: ecoSpin 90s linear infinite reverse; }
+.eco-orbit { animation: ecoSpin 14s linear infinite; }
+.eco-orbit-rev { animation: ecoSpin 22s linear infinite reverse; }
+@keyframes ecoSpin { to { transform: rotate(360deg); } }

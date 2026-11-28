@@ -5,6 +5,9 @@ import HeroScene from "@/components/HeroScene";
 import Marquee from "@/components/Marquee";
 import StoryVisual from "@/components/StoryVisual";
 import CTA from "@/components/CTA";
+import { FeaturesIncluded } from "@/components/Pricing";
+import Ecosystem, { EcosystemLinks } from "@/components/Ecosystem";
+import { businessModules } from "@/lib/modules";
 import { stats, plans } from "@/lib/content";
 import { stories, groups } from "@/lib/stories";
 import { L, tr, type Lang } from "@/lib/i18n";
@@ -55,6 +58,21 @@ export default function Home({ lang }: { lang: Lang }) {
           </dl>
         </Container>
       </section>
+
+      {/* Ecosystem: every module plugged into one core */}
+      <Section id="ecosystem">
+        <SectionHead
+          align="center"
+          label={t("The ecosystem", "ইকোসিস্টেম")}
+          title={t("Twelve modules, one login, one database", "১২টি মডিউল, এক লগইন, এক ডাটাবেস")}
+          sub={t(
+            "Store, stock, couriers, customers, staff, money, ads and AI all plug into the same core, so every order updates everything at once.",
+            "স্টোর, স্টক, কুরিয়ার, কাস্টমার, স্টাফ, হিসাব, অ্যাড আর AI—সব একই কোরে যুক্ত, তাই একটি অর্ডারেই সবকিছু একসাথে আপডেট হয়।",
+          )}
+        />
+        <Ecosystem lang={lang} />
+        <EcosystemLinks lang={lang} featureTotal="100+" moduleTotal={businessModules.length} />
+      </Section>
 
       {/* Animated summary of everything AutoNovaQ does */}
       <Section id="summary" className="scroll-mt-20">
@@ -144,6 +162,7 @@ export default function Home({ lang }: { lang: Lang }) {
             </Link>
           ))}
         </div>
+        <FeaturesIncluded lang={lang} />
       </Section>
 
       <CTA lang={lang} />

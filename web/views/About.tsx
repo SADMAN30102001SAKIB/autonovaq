@@ -4,6 +4,7 @@ import TaglineReveal from "@/components/TaglineReveal";
 import CTA from "@/components/CTA";
 import { Section, SectionHead, Button } from "@/components/ui";
 import { LogoMark } from "@/components/Logo";
+import { Founders, Partner } from "@/components/Founders";
 import { stats, pains } from "@/lib/content";
 import { site } from "@/lib/site";
 import { L, tr, type Lang } from "@/lib/i18n";
@@ -99,6 +100,22 @@ export default function About({ lang }: { lang: Lang }) {
             );
           })}
         </div>
+      </Section>
+
+      <Section id="founders">
+        <SectionHead
+          label={t("Founders", "প্রতিষ্ঠাতা")}
+          title={t("The two founders behind AutoNovaQ", "আমাদের প্রতিষ্ঠাতা দ্বয়")}
+          sub={t(
+            "The visionaries and engineering team behind AutoNovaQ's automation ecosystem and high scale digital solutions.",
+            "AutoNovaQ-এর অটোমেশন ইকোসিস্টেম ও হাই-স্কেল ডিজিটাল সলিউশনের পেছনের স্বপ্নদ্রষ্টা ও কারিগরি দল।",
+          )}
+        />
+        <Founders lang={lang} />
+      </Section>
+
+      <Section id="partner">
+        <Partner lang={lang} />
       </Section>
 
       <Section>
