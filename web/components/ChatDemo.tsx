@@ -29,7 +29,7 @@ const SCRIPTS: Record<"en" | "bn", Msg[]> = {
   ],
 };
 
-export default function ChatDemo({ lang = "en" }: { lang?: "en" | "bn" }) {
+export default function ChatDemo({ lang = "en", compact = false }: { lang?: "en" | "bn"; compact?: boolean }) {
   const SCRIPT = SCRIPTS[lang];
   const tx = (en: string, bn: string) => (lang === "bn" ? bn : en);
   const [count, setCount] = useState(0);
@@ -91,7 +91,7 @@ export default function ChatDemo({ lang = "en" }: { lang?: "en" | "bn" }) {
         <MessengerLogo size={20} className="ml-auto text-fg-3" />
       </div>
 
-      <div ref={listRef} className="no-scrollbar flex h-[380px] flex-col gap-3 overflow-y-auto p-4" aria-live="polite">
+      <div ref={listRef} className={`no-scrollbar flex flex-col gap-3 overflow-y-auto p-4 ${compact ? "h-[300px] lg:h-[560px]" : "h-[380px]"}`} aria-live="polite">
         {SCRIPT.slice(0, count).map((m, i) => {
           if (m.from === "system") {
             return (

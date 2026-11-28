@@ -1,10 +1,10 @@
-import { ShieldCheck, Clock, Wrench, Handshake } from "@phosphor-icons/react/dist/ssr";
+import { ShieldCheck, Clock, Wrench, Handshake, Star } from "@phosphor-icons/react/dist/ssr";
 import PageHero from "@/components/PageHero";
-import { PricingCards, PlanMatrix, CostTable } from "@/components/Pricing";
+import { PricingCards, PlanMatrix, CostTable, FeaturesIncluded } from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
 import { Container, Section, SectionHead } from "@/components/ui";
-import { faqs, type QA } from "@/lib/content";
+import { faqs, steps, testimonials, type QA } from "@/lib/content";
 import { tr, type Lang } from "@/lib/i18n";
 
 const pricingFaqs: QA[] = [
@@ -51,6 +51,7 @@ export default function Pricing({ lang }: { lang: Lang }) {
       <section className="pb-16 md:pb-24">
         <Container>
           <PricingCards lang={lang} />
+          <FeaturesIncluded lang={lang} />
           <div data-reveal className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {guarantees.map((g, i) => {
               const I = g.icon;
@@ -83,6 +84,43 @@ export default function Pricing({ lang }: { lang: Lang }) {
           )}
         />
         <CostTable lang={lang} />
+      </Section>
+
+      <Section>
+        <SectionHead
+          label={t("How it works", "কীভাবে কাজ করে")}
+          title={t("Live in about a week", "এক সপ্তাহের মধ্যেই লাইভ")}
+          sub={t("You talk about your business. We handle the build, the setup and the training.", "আপনি শুধু ব্যবসার কথা বলুন। তৈরি, সেটআপ আর ট্রেনিং—সব আমরা করি।")}
+        />
+        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.n} data-reveal style={{ ["--d" as string]: i }} className="rounded-3xl border border-line bg-surface p-6 md:p-8">
+              <span className="font-mono text-[12px] text-signal">{s.n}</span>
+              <h3 className="title-2 mt-6 text-fg">{s.title[lang]}</h3>
+              <p className="body-3 mt-2 text-fg-2">{s.desc[lang]}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section>
+        <SectionHead label={t("Customers", "ক্লায়েন্ট")} title={t("Sellers who stopped doing it by hand", "যারা হাতে কাজ করা ছেড়ে দিয়েছেন")} />
+        <div className="grid gap-4 md:grid-cols-2">
+          {testimonials.map((x, i) => (
+            <figure key={x.name.en} data-reveal style={{ ["--d" as string]: i % 2 }} className="flex flex-col rounded-3xl border border-line bg-surface p-6 md:p-8">
+              <div className="flex gap-1 text-signal" aria-label={t("Rated 5 out of 5", "৫-এ ৫ রেটিং")}>
+                {Array.from({ length: 5 }).map((_, k) => (
+                  <Star key={k} size={14} weight="fill" />
+                ))}
+              </div>
+              <blockquote className="mt-6 text-[18px] leading-relaxed text-fg">“{x.quote[lang]}”</blockquote>
+              <figcaption className="mt-auto pt-8">
+                <span className="block text-[14px] font-medium text-fg">{x.name[lang]}</span>
+                <span className="block text-[12px] text-fg-3">{x.business[lang]}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </Section>
 
       <Section>

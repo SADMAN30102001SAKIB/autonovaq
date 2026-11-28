@@ -24,13 +24,14 @@ export type NavItem = { label: T; href: string; note?: T };
 
 export const primaryNav: NavItem[] = [
   { label: { en: "Features", bn: "ফিচার" }, href: "/features/" },
-  { label: { en: "Edge", bn: "এজ" }, href: "/platform/" },
   { label: { en: "AI", bn: "AI" }, href: "/ai/" },
   { label: { en: "Modules", bn: "মডিউল" }, href: "/modules/" },
   { label: { en: "Pricing", bn: "মূল্য" }, href: "/pricing/" },
+  { label: { en: "Blog", bn: "ব্লগ" }, href: "/blog/" },
 ];
 
 export const secondaryNav: NavItem[] = [
+  { label: { en: "Edge infrastructure", bn: "এজ ইনফ্রাস্ট্রাকচার" }, href: "/platform/", note: { en: "Speed, security and time travel", bn: "স্পিড, সিকিউরিটি ও টাইম ট্রাভেল" } },
   { label: { en: "Custom development", bn: "কাস্টম ডেভেলপমেন্ট" }, href: "/custom-development/", note: { en: "Software shaped around your rules", bn: "আপনার নিয়মে তৈরি সফটওয়্যার" } },
   { label: { en: "Guides", bn: "ভিডিও গাইড" }, href: "/guides/", note: { en: "Video walkthroughs and case studies", bn: "ভিডিও ওয়াকথ্রু ও কেস স্টাডি" } },
   { label: { en: "About", bn: "আমাদের সম্পর্কে" }, href: "/about/", note: { en: "Who we are and how we work", bn: "আমরা কারা, কীভাবে কাজ করি" } },
@@ -53,6 +54,7 @@ export const footerNav: { title: T; links: { label: T; href: string }[] }[] = [
     links: [
       { label: { en: "About", bn: "আমাদের সম্পর্কে" }, href: "/about/" },
       { label: { en: "Custom development", bn: "কাস্টম ডেভেলপমেন্ট" }, href: "/custom-development/" },
+      { label: { en: "Blog", bn: "ব্লগ" }, href: "/blog/" },
       { label: { en: "Video guides", bn: "ভিডিও গাইড" }, href: "/guides/" },
       { label: { en: "Contact", bn: "যোগাযোগ" }, href: "/contact/" },
     ],

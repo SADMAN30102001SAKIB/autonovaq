@@ -1,7 +1,36 @@
-import { Check, Minus } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
+import { Check, Minus, ArrowRight, SealCheck } from "@phosphor-icons/react/dist/ssr";
 import { plans, planMatrix, costComparison } from "@/lib/content";
 import { L, tr, type Lang } from "@/lib/i18n";
 import { Button, cx } from "./ui";
+
+/** Strip under the plan cards: every feature on /features/ ships with Advanced. */
+export function FeaturesIncluded({ lang }: { lang: Lang }) {
+  const t = tr(lang);
+  return (
+    <Link
+      href={L(lang, "/features/")}
+      data-reveal
+      className="group mt-4 flex flex-col gap-4 rounded-3xl border border-signal/40 bg-signal/10 p-6 transition-colors duration-300 hover:bg-signal/15 md:flex-row md:items-center md:p-8"
+    >
+      <SealCheck size={32} weight="fill" className="shrink-0 text-signal" />
+      <span className="min-w-0 flex-1">
+        <span className="title-2 block text-fg">
+          {t("Every feature on the features page is included", "ফিচার পেজের প্রতিটি ফিচার অন্তর্ভুক্ত")}
+        </span>
+        <span className="body-3 mt-1 block text-fg-2">
+          {t(
+            "Advanced Growth comes with all 100+ features and every module. Starter covers the core, and Custom Development adds anything that is not there yet.",
+            "Advanced Growth-এ থাকছে ১০০+ ফিচার আর সব মডিউল। Starter-এ মূল ফিচারগুলো, আর যা এখনো নেই তা যোগ করে কাস্টম ডেভেলপমেন্ট।",
+          )}
+        </span>
+      </span>
+      <span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-medium text-fg">
+        {t("See all features", "সব ফিচার দেখুন")} <ArrowRight size={14} weight="bold" className="transition-transform duration-300 group-hover:translate-x-1" />
+      </span>
+    </Link>
+  );
+}
 
 export function PricingCards({ lang }: { lang: Lang }) {
   const t = tr(lang);
@@ -34,6 +63,11 @@ export function PricingCards({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
+          {p.featured && (
+            <Link href={L(lang, "/features/")} className="mt-6 inline-flex items-center gap-1 text-[14px] font-medium text-signal">
+              {t("Includes every feature on the features page", "ফিচার পেজের সব ফিচার অন্তর্ভুক্ত")} <ArrowRight size={14} weight="bold" />
+            </Link>
+          )}
           <p className="caption mt-auto pt-8 text-fg-3">{p.note[lang]}</p>
         </article>
       ))}

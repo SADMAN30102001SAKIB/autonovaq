@@ -88,6 +88,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overDark, setOverDark] = useState(false);
   const moreRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
@@ -97,11 +98,20 @@ export default function Nav() {
   }, [pathname, lang]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    // While the nav floats over a cinematic (always dark) section, render it dark too,
+    // otherwise light mode turns the translucent pill into a grey haze.
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const over = Array.from(document.querySelectorAll("[data-dark-section]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < 72 && r.bottom > 72;
+      });
+      setOverDark(over);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -129,12 +139,12 @@ export default function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3 sm:pt-4">
+      <header className={cx("fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3 sm:pt-4", overDark && !open && "force-dark")}>
         <nav
           aria-label="Primary"
           className={cx(
             "flex w-full items-center justify-between gap-2 rounded-full border py-2 pl-4 pr-2 backdrop-blur-xl transition-[background-color,border-color] duration-300 ease-out-expo xl:w-auto xl:justify-start",
-            scrolled || open ? "border-line bg-ink/75" : "border-line/60 bg-ink/40",
+            overDark && !open ? "border-white/15 bg-black/55" : scrolled || open ? "border-line bg-ink/80" : "border-line/60 bg-ink/60",
           )}
         >
           <Logo href={L(lang, "/")} className="mr-2 xl:mr-4" />

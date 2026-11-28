@@ -41,7 +41,7 @@ M = "node_modules/geist/dist/fonts/geist-mono/"
 f1 = ImageFont.truetype(F+"Geist-SemiBold.ttf", 68)
 f2 = ImageFont.truetype(F+"Geist-Regular.ttf", 30)
 f3 = ImageFont.truetype(M+"GeistMono-Medium.ttf", 22)
-d.text((80,96), "AUTONOVAQ", font=f3, fill=(200,232,120))
+d.text((80,96), "AUTONOVAQ", font=f3, fill=(236,126,98))
 d.text((80,170), "Your whole business,", font=f1, fill=(255,255,255))
 d.text((80,250), "on one AI platform", font=f1, fill=(155,155,155))
 d.text((80,360), "Store, inventory, couriers, ads, accounting,", font=f2, fill=(170,170,170))

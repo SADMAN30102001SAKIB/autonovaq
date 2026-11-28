@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { MagnifyingGlass, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import { MagnifyingGlass, Sparkle, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { categories, features, type CategoryId } from "@/lib/features";
-import type { Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { L, type Lang } from "@/lib/i18n";
+import { featureStory } from "@/lib/stories";
 import { cx } from "./ui";
 
 export default function FeatureExplorer({ lang }: { lang: Lang }) {
@@ -110,6 +112,14 @@ export default function FeatureExplorer({ lang }: { lang: Lang }) {
                     </div>
                     <h3 className="title-2 mt-6 text-fg">{f.title[lang]}</h3>
                     <p className="body-3 mt-2 text-fg-2">{f.desc[lang]}</p>
+                    {featureStory[f.id] && (
+                      <Link
+                        href={L(lang, `/blog/${featureStory[f.id]}/`)}
+                        className="mt-auto inline-flex items-center gap-1 self-start pt-5 text-[13px] font-medium text-fg-2 transition-colors duration-300 hover:text-fg"
+                      >
+                        {t("How it works", "কীভাবে কাজ করে")} <ArrowRight size={12} weight="bold" />
+                      </Link>
+                    )}
                   </li>
                 );
               })}

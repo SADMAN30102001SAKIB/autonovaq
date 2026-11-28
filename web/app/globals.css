@@ -2,7 +2,7 @@
 
 /* ------------------------------------------------------------------
    AutoNovaQ design tokens
-   Flat surfaces, one accent (Signal), Geist + Hind Siliguri for Bangla.
+   Flat surfaces, one ember accent, Geist + Google Sans (Bangla) + Instrument Serif (intro).
    Dark is the default; [data-theme="light"] flips every token.
    ------------------------------------------------------------------ */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
@@ -10,6 +10,7 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), var(--font-bn), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), var(--font-bn), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-instrument), var(--font-bn), Georgia, serif;
 
   --color-ink: var(--ink);
   --color-surface: var(--surface);
@@ -49,8 +50,8 @@
   --fg-2: #a1a1a1;
   --fg-3: #8a8a8a;
 
-  --signal: #c8e878;
-  --signal-ink: #131209;
+  --signal: #ec7e62;
+  --signal-ink: #1a0d08;
   --ok: #8fdc9c;
   --warn: #f0c46c;
   --bad: #f08a7e;
@@ -59,6 +60,7 @@
   --sheen-end: #9b9b9b;
   --shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
   --mark-filter: none;
+  --page: #000000;
 }
 
 :root[data-theme="light"] {
@@ -75,7 +77,7 @@
   --fg-2: #555555;
   --fg-3: #6b6b6b;
 
-  --signal: #4f7300;
+  --signal: #b4452a;
   --signal-ink: #ffffff;
   --ok: #1f8a3a;
   --warn: #9a6200;
@@ -85,6 +87,17 @@
   --sheen-end: #6b6b6b;
   --shadow: 0 24px 48px rgba(0, 0, 0, 0.1);
   --mark-filter: invert(1);
+  --page: #ffffff;
+}
+
+/* Cinematic sections stay dark in both themes */
+.force-dark {
+  --ink: #000000; --surface: #181818; --raised: #1f1f1f; --elevated: #272727;
+  --line: #313131; --line-soft: #232323; --line-strong: #4a4a4a;
+  --fg: #ffffff; --fg-2: #b4b4b4; --fg-3: #8f8f8f;
+  --signal: #ec7e62; --signal-ink: #1a0d08; --ok: #8fdc9c; --warn: #f0c46c; --bad: #f08a7e;
+  --dot: #2c2c2c; --sheen-end: #9b9b9b; --shadow: 0 24px 48px rgba(0,0,0,.55); --mark-filter: none;
+  color: var(--fg);
 }
 
 @keyframes marquee {
@@ -254,3 +267,30 @@ details[open] .faq-icon { transform: rotate(45deg); }
   [data-reveal] { transform: none; }
   .grow-bar, .grow-col { transform: none; }
 }
+
+/* ---------- Cinematic hero scene ---------- */
+.scene-drift { animation: sceneDrift 120s linear infinite; will-change: transform; }
+@keyframes sceneDrift { to { transform: translateX(-50%); } }
+.scene-launch { animation: sceneLaunch 9s var(--ease) infinite; }
+@keyframes sceneLaunch {
+  0% { transform: translateY(18svh); opacity: 0; }
+  12% { opacity: 1; }
+  70% { transform: translateY(-4svh); opacity: 1; }
+  100% { transform: translateY(-10svh); opacity: 0; }
+}
+.scene-bar { transform-origin: bottom; animation: sceneBar 2.4s ease-in-out infinite alternate; }
+@keyframes sceneBar { from { transform: scaleY(.72); } to { transform: scaleY(1); } }
+.scene-ping { animation: scenePing 900ms var(--ease) both; }
+@keyframes scenePing {
+  0% { border-color: var(--signal); color: var(--fg); background: color-mix(in srgb, var(--signal) 22%, transparent); }
+  100% { border-color: var(--line); background: var(--surface); }
+}
+
+/* ---------- Ecosystem hub ---------- */
+.eco-ring { stroke-dashoffset: var(--c); transition: stroke-dashoffset 1600ms var(--ease) 200ms; }
+.is-in .eco-ring { stroke-dashoffset: var(--to); }
+.eco-spin { animation: ecoSpin 60s linear infinite; }
+.eco-spin-rev { animation: ecoSpin 90s linear infinite reverse; }
+.eco-orbit { animation: ecoSpin 14s linear infinite; }
+.eco-orbit-rev { animation: ecoSpin 22s linear infinite reverse; }
+@keyframes ecoSpin { to { transform: rotate(360deg); } }

@@ -1,5 +1,6 @@
 import PageHero from "@/components/PageHero";
 import ModuleExplorer from "@/components/ModuleExplorer";
+import AdminMap, { adminMenuCount } from "@/components/AdminMap";
 import TaglineReveal from "@/components/TaglineReveal";
 import CTA from "@/components/CTA";
 import { Button, Section, SectionHead } from "@/components/ui";
@@ -33,6 +34,18 @@ export default function Modules({ lang }: { lang: Lang }) {
           sub={t("Every module can be switched on when you need it. Pay for what you actually use.", "প্রতিটি মডিউল আলাদাভাবে চালু করা যায়। যেটা লাগবে, সেটাই নিন।")}
         />
         <ModuleExplorer lang={lang} />
+      </Section>
+
+      <Section id="admin-panel">
+        <SectionHead
+          label={t(`${adminMenuCount} menus`, `${adminMenuCount}টি মেনু`)}
+          title={t("Your admin panel, menu by menu", "আপনার অ্যাডমিন প্যানেল, প্রতিটি মেনু")}
+          sub={t(
+            "This is the actual sidebar your team works in every day. Commerce, growth, operations and system tools, all in one place.",
+            "এটাই সেই সাইডবার যেখানে আপনার টিম প্রতিদিন কাজ করে। কমার্স, গ্রোথ, অপারেশন আর সিস্টেম টুল—সব এক জায়গায়।",
+          )}
+        />
+        <AdminMap lang={lang} />
       </Section>
 
       <TaglineReveal
