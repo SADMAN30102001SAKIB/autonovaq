@@ -1,5 +1,6 @@
 import { pageMeta, type Lang, type T } from "./i18n";
 import { site } from "./site";
+import { storyBySlug } from "./stories";
 
 export const routes = {
   home: {
@@ -79,6 +80,14 @@ export const routes = {
       bn: "AutoNovaQ-এর ফ্রি ডেমো বুক করুন বা প্রশ্ন করুন। WhatsApp, ফোন বা ইমেইলে টিমের সাথে কথা বলুন।",
     },
   },
+  blog: {
+    path: "/blog/",
+    title: { en: "Stories", bn: "লেখা" },
+    desc: {
+      en: "Plain, short reads on every part of AutoNovaQ: orders, delivery tracking, inventory, AI agents, Facebook ads, accounting, fraud checks and edge infrastructure.",
+      bn: "AutoNovaQ-এর প্রতিটি অংশ নিয়ে সহজ, ছোট লেখা: অর্ডার, ডেলিভারি ট্র্যাকিং, ইনভেন্টরি, AI এজেন্ট, Facebook অ্যাড, হিসাব, ফ্রড চেক আর এজ ইনফ্রাস্ট্রাকচার।",
+    },
+  },
   privacy: {
     path: "/privacy/",
     title: { en: "Privacy policy", bn: "প্রাইভেসি পলিসি" },
@@ -103,4 +112,10 @@ export function meta(lang: Lang, key: RouteKey) {
     };
   }
   return m;
+}
+
+export function storyMeta(lang: Lang, slug: string) {
+  const st = storyBySlug[slug];
+  if (!st) return {};
+  return pageMeta(lang, `/blog/${slug}/`, st.title, st.card);
 }

@@ -1,20 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Hind_Siliguri } from "next/font/google";
+import { Google_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 import { site } from "@/lib/site";
 
-// Bengali glyphs only (unicode-range subset), so English pages never download it
-const bangla = Hind_Siliguri({
+// Google Sans, Bengali subset only (unicode-range), so English pages never download it
+const bangla = Google_Sans({
   subsets: ["bengali"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-bn",
   display: "swap",
   preload: false,
+});
+
+// Editorial serif for the cinematic intro headline (Latin only)
+const display = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -79,7 +87,7 @@ const bootScript = `(function(){try{var d=document.documentElement;var t=localSt
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${bangla.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${bangla.variable} ${display.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>

@@ -1,10 +1,10 @@
-import { Lightning, LockKey, Receipt, MapPin } from "@phosphor-icons/react/dist/ssr";
+import { Lightning, LockKey, Receipt, MapPin, X, Check } from "@phosphor-icons/react/dist/ssr";
 import PageHero from "@/components/PageHero";
 import TaglineReveal from "@/components/TaglineReveal";
 import CTA from "@/components/CTA";
 import { Section, SectionHead, Button } from "@/components/ui";
 import { LogoMark } from "@/components/Logo";
-import { stats } from "@/lib/content";
+import { stats, pains } from "@/lib/content";
 import { site } from "@/lib/site";
 import { L, tr, type Lang } from "@/lib/i18n";
 
@@ -53,6 +53,28 @@ export default function About({ lang }: { lang: Lang }) {
             </div>
           ))}
         </dl>
+      </Section>
+
+      <Section>
+        <SectionHead
+          label={t("Why we built it", "কেন তৈরি করেছি")}
+          title={t("The daily busywork, gone", "প্রতিদিনের ঝামেলা, শেষ")}
+          sub={t("Most online sellers lose hours to the same six problems. Each one has a fix built into AutoNovaQ.", "বেশিরভাগ অনলাইন সেলার একই ছয়টি সমস্যায় প্রতিদিন ঘণ্টার পর ঘণ্টা হারান। AutoNovaQ-এ প্রতিটির সমাধান বিল্ট-ইন।")}
+        />
+        <div data-reveal className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          {pains.map((p) => (
+            <div key={p.title.en} className="flex flex-col gap-6 bg-ink p-6 md:p-8">
+              <p className="flex gap-3 text-[16px] text-fg-3">
+                <X size={18} weight="bold" className="mt-0.5 shrink-0 text-bad" />
+                <span className="line-through decoration-line-strong">{p.title[lang]}</span>
+              </p>
+              <p className="flex gap-3 text-[18px] font-medium leading-snug text-fg">
+                <Check size={20} weight="bold" className="mt-0.5 shrink-0 text-signal" />
+                {p.fix[lang]}
+              </p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <TaglineReveal
