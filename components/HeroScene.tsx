@@ -210,10 +210,10 @@ export default function HeroScene({ lang }: { lang: Lang }) {
             <Lightning size={14} weight="fill" className="text-signal" />
             {t("Built on Cloudflare's edge · Made in Bangladesh", "Cloudflare এজে তৈরি · বাংলাদেশে তৈরি")}
           </p>
-          <h1 className="type-in mx-auto mt-6 max-w-[920px] font-display text-[48px] font-normal leading-[1.02] tracking-[-0.02em] text-white [animation-delay:80ms] md:text-[72px] xl:text-[96px] xl:leading-[0.98]">
-            {t("Launch your business", "আপনার ব্যবসাকে")}
+          <h1 lang="en" className="type-in mx-auto mt-6 max-w-[920px] font-display text-[48px] font-normal leading-[1.02] tracking-[-0.02em] text-white [animation-delay:80ms] md:text-[72px] xl:text-[96px] xl:leading-[0.98]">
+            Launch your business
             <br />
-            <span className="text-white/90">{t("into autopilot", "অটোপাইলটে দিন")}</span>
+            <span className="text-white/90">into autopilot</span>
           </h1>
           <p className="body-1 type-in mx-auto mt-6 max-w-[600px] text-white/75 [animation-delay:160ms]">
             {t(
