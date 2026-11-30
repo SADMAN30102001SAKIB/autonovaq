@@ -1,4 +1,4 @@
-name = "autonovaq"
+name = "autonovaq-web"
 compatibility_date = "2026-05-28"
 compatibility_flags = ["nodejs_compat"]
 main = "_worker.js"
@@ -9,15 +9,3 @@ binding = "ASSETS"
 
 [observability]
 enabled = true
-head_sampling_rate = 1
-
-[observability.logs]
-enabled = true
-head_sampling_rate = 1
-persist = true
-invocation_logs = true
-
-[observability.traces]
-enabled = true
-persist = true
-head_sampling_rate = 1

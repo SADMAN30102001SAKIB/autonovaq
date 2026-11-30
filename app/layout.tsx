@@ -1,74 +1,111 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Google_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import { LanguageProvider } from "@/contexts/LanguageContext";
-import { ThemeProvider } from "@/contexts/ThemeContext";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
+import { site } from "@/lib/site";
+
+// Google Sans, Bengali subset only (unicode-range), so English pages never download it
+const bangla = Google_Sans({
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-bn",
+  display: "swap",
+  preload: false,
+});
+
+// Editorial serif for the cinematic intro headline (Latin only)
+const display = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "AutoNovaQ - আপনার ব্যবসার সম্পূর্ণ অটোমেশন সল্যুশন",
-  description:
-    "ই-কমার্স, CRM, HRM, Payroll, ERP, Accounting, Inventory, Courier, Ads ও AI—আপনার পুরো ব্যবসা এক প্ল্যাটফর্মে অটোমেট করুন।",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "AutoNovaQ · Your whole business, on one AI platform",
+    template: "%s · AutoNovaQ",
+  },
+  description: site.description,
+  applicationName: "AutoNovaQ",
   keywords: [
     "AutoNovaQ",
-    "ই-কমার্স",
-    "ইনভেন্টরি ম্যানেজমেন্ট",
-    "বাংলাদেশ",
-    "ব্যবসা অটোমেশন",
-    "ecommerce bangladesh",
+    "ecommerce Bangladesh",
     "inventory management",
+    "courier automation",
+    "Facebook ad automation",
+    "AI chatbot Bangla",
+    "serverless ecommerce",
+    "Cloudflare edge hosting",
+    "HRM CRM accounting software Bangladesh",
+    "ই-কমার্স ওয়েবসাইট",
+    "ইনভেন্টরি ম্যানেজমেন্ট",
   ],
-  authors: [{ name: "AutoNovaQ" }],
-  creator: "AutoNovaQ",
   openGraph: {
     type: "website",
-    locale: "bn_BD",
-    url: "https://autonovaq.com",
-    title: "AutoNovaQ - আপনার ব্যবসার সম্পূর্ণ অটোমেশন সল্যুশন",
-    description:
-      "ই-কমার্স থেকে CRM, HRM, Payroll, ERP ও Accounting—পুরো ব্যবসা এক প্ল্যাটফর্মে চালান।",
     siteName: "AutoNovaQ",
+    url: site.url,
+    title: "AutoNovaQ · Your whole business, on one AI platform",
+    description: site.description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "AutoNovaQ" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AutoNovaQ - Complete Business Automation",
-    description:
-      "Run ecommerce, CRM, HRM, payroll, ERP, accounting, inventory, couriers, ads and AI from one platform.",
+    title: "AutoNovaQ · Your whole business, on one AI platform",
+    description: site.description,
+    images: ["/og.png"],
   },
+  manifest: "/manifest.webmanifest",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "AutoNovaQ",
+  url: site.url,
+  logo: `${site.url}/icon.png`,
+  sameAs: [site.social.facebook, site.social.youtube, site.social.linkedin],
+  contactPoint: { "@type": "ContactPoint", telephone: "+8801648234724", contactType: "sales", areaServed: "BD", availableLanguage: ["en", "bn"] },
+};
+
+// Runs before first paint: applies the saved theme and the page language, so nothing flashes.
+const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('anq-theme');d.dataset.theme=t==='light'?'light':'dark';var p=location.pathname;d.lang=(p==='/bn'||p.indexOf('/bn/')===0)?'bn':'en';}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="bn"
-      className="dark notranslate"
-      translate="no"
-      suppressHydrationWarning={true}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${bangla.variable} ${display.variable}`}>
       <head>
-        <meta name="google" content="notranslate" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        {/* Scroll reveals start at opacity:0 and are switched on by an
-            IntersectionObserver. Without JS there is no observer, so make
-            every revealed block visible up front. */}
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.grow-bar,.grow-col{transform:none!important}`}</style>
         </noscript>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
       </head>
-      <body className="antialiased" suppressHydrationWarning={true}>
-        <LanguageProvider>
-          <ThemeProvider>
-            <div className="min-h-screen bg-background text-foreground">
-              {children}
-            </div>
-          </ThemeProvider>
-        </LanguageProvider>
+      <body>
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-full bg-fg px-4 py-2 text-[14px] font-medium text-ink transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

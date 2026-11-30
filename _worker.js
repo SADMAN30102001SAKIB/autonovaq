@@ -123,7 +123,9 @@ export default {
         new URL("/404.html", request.url).toString(),
         request,
       );
-      response = await env.ASSETS.fetch(notFoundRequest);
+      const page = await env.ASSETS.fetch(notFoundRequest);
+      // Keep the branded page but send a real 404 so search engines drop dead URLs
+      return new Response(page.body, { status: 404, headers: page.headers });
     }
 
     return response;

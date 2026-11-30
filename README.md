@@ -7,10 +7,9 @@ The home page is deliberately short: a cinematic scroll intro (`components/HeroS
 ## Run
 
 ```bash
-cd web
-npm install
+npm ci
 npm run dev        # http://localhost:3100
-npm run build      # static export to web/out
+npm run build      # static export to out/
 npm run deploy     # build + wrangler deploy (worker name: autonovaq-web)
 ```
 
