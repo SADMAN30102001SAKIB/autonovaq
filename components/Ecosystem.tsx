@@ -17,139 +17,138 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { L, type Lang, type T } from "@/lib/i18n";
 import { LogoMark } from "./Logo";
+import EcoLines from "./EcoLines";
 
-type Metric = { kind: "ring"; pct: number; label: string } | { kind: "bars"; values: number[] } | { kind: "dot"; label: T };
-type Mod = { icon: Icon; name: T; sub: T; metric: Metric; href: string };
+/** Every module card shows the same thing: one live KPI and its recent trend. */
+type Mod = { icon: Icon; name: T; sub: T; kpi: T; value: string; trend: number[]; href: string };
 
 const LEFT: Mod[] = [
-  { icon: Storefront, name: { en: "Store and landing pages", bn: "স্টোর ও ল্যান্ডিং পেজ" }, sub: { en: "Design, checkout, PWA", bn: "ডিজাইন, চেকআউট, PWA" }, metric: { kind: "dot", label: { en: "284ms", bn: "২৮৪ms" } }, href: "/blog/fastest-website/" },
-  { icon: Cube, name: { en: "Inventory and ERP", bn: "ইনভেন্টরি ও ERP" }, sub: { en: "Variants, stock, supply", bn: "ভ্যারিয়েন্ট, স্টক, সাপ্লাই" }, metric: { kind: "ring", pct: 98.7, label: "98.7%" }, href: "/blog/inventory-that-never-lies/" },
-  { icon: AddressBook, name: { en: "CRM", bn: "CRM" }, sub: { en: "Leads, VIP ranking, retention", bn: "লিড, VIP র‍্যাঙ্কিং, রিটেনশন" }, metric: { kind: "dot", label: { en: "1.8K", bn: "১.৮K" } }, href: "/blog/teams-and-brands/" },
-  { icon: UsersThree, name: { en: "HRM and payroll", bn: "HRM ও পেরোল" }, sub: { en: "Staff, attendance, salary", bn: "স্টাফ, হাজিরা, বেতন" }, metric: { kind: "bars", values: [40, 62, 54, 80, 70] }, href: "/blog/teams-and-brands/" },
-  { icon: Calculator, name: { en: "Accounting", bn: "অ্যাকাউন্টিং" }, sub: { en: "Ledger, P&L, cash flow", bn: "লেজার, P&L, ক্যাশফ্লো" }, metric: { kind: "bars", values: [36, 50, 46, 66, 88] }, href: "/blog/ai-accountant/" },
-  { icon: Truck, name: { en: "Courier automation", bn: "কুরিয়ার অটোমেশন" }, sub: { en: "Steadfast, Pathao, RedX", bn: "Steadfast, Pathao, RedX" }, metric: { kind: "ring", pct: 96.3, label: "96.3%" }, href: "/blog/orders-on-autopilot/" },
+  { icon: Storefront, name: { en: "Store and landing pages", bn: "স্টোর ও ল্যান্ডিং পেজ" }, sub: { en: "Design, checkout, PWA", bn: "ডিজাইন, চেকআউট, PWA" }, kpi: { en: "Load", bn: "লোড" }, value: "0.28s", trend: [0.82, 0.7, 0.74, 0.55, 0.48, 0.36, 0.3, 0.22], href: "/blog/fastest-website/" },
+  { icon: Cube, name: { en: "Inventory and ERP", bn: "ইনভেন্টরি ও ERP" }, sub: { en: "Variants, stock, supply", bn: "ভ্যারিয়েন্ট, স্টক, সাপ্লাই" }, kpi: { en: "Accuracy", bn: "নির্ভুলতা" }, value: "99.2%", trend: [0.4, 0.52, 0.5, 0.63, 0.7, 0.76, 0.84, 0.9], href: "/blog/inventory-that-never-lies/" },
+  { icon: AddressBook, name: { en: "CRM", bn: "CRM" }, sub: { en: "Leads, VIP ranking, retention", bn: "লিড, VIP র‍্যাঙ্কিং, রিটেনশন" }, kpi: { en: "Repeat", bn: "রিপিট" }, value: "38%", trend: [0.3, 0.36, 0.33, 0.45, 0.5, 0.48, 0.6, 0.66], href: "/blog/teams-and-brands/" },
+  { icon: UsersThree, name: { en: "HRM and payroll", bn: "HRM ও পেরোল" }, sub: { en: "Staff, attendance, salary", bn: "স্টাফ, হাজিরা, বেতন" }, kpi: { en: "Present", bn: "হাজির" }, value: "12/13", trend: [0.7, 0.78, 0.74, 0.85, 0.8, 0.88, 0.84, 0.92], href: "/blog/teams-and-brands/" },
+  { icon: Calculator, name: { en: "Accounting", bn: "অ্যাকাউন্টিং" }, sub: { en: "Ledger, P&L, cash flow", bn: "লেজার, P&L, ক্যাশফ্লো" }, kpi: { en: "Margin", bn: "মার্জিন" }, value: "18.4%", trend: [0.35, 0.4, 0.38, 0.5, 0.46, 0.6, 0.66, 0.72], href: "/blog/ai-accountant/" },
+  { icon: Truck, name: { en: "Courier automation", bn: "কুরিয়ার অটোমেশন" }, sub: { en: "Steadfast, Pathao, RedX", bn: "Steadfast, Pathao, RedX" }, kpi: { en: "Delivered", bn: "ডেলিভারড" }, value: "96.3%", trend: [0.6, 0.66, 0.64, 0.72, 0.78, 0.76, 0.84, 0.88], href: "/blog/orders-on-autopilot/" },
 ];
 const RIGHT: Mod[] = [
-  { icon: ChatsCircle, name: { en: "AI live reply", bn: "AI লাইভ রিপ্লাই" }, sub: { en: "Messenger, photos, sales", bn: "Messenger, ছবি, বিক্রি" }, metric: { kind: "dot", label: { en: "24/7", bn: "২৪/৭" } }, href: "/blog/ai-sales-agent/" },
-  { icon: ChartBar, name: { en: "Business analytics", bn: "বিজনেস অ্যানালিটিক্স" }, sub: { en: "Revenue, profit, forecast", bn: "রেভিনিউ, প্রফিট, ফোরকাস্ট" }, metric: { kind: "bars", values: [30, 58, 44, 74, 92] }, href: "/blog/ai-accountant/" },
-  { icon: Sparkle, name: { en: "AI management", bn: "AI ম্যানেজমেন্ট" }, sub: { en: "Admin AI, picture search, captions", bn: "অ্যাডমিন AI, ছবি সার্চ, ক্যাপশন" }, metric: { kind: "ring", pct: 86, label: "86%" }, href: "/blog/search-by-picture/" },
-  { icon: Megaphone, name: { en: "Ads and tracking", bn: "অ্যাড ও ট্র্যাকিং" }, sub: { en: "Facebook ads, Pixel, GTM, SEO", bn: "Facebook অ্যাড, Pixel, GTM, SEO" }, metric: { kind: "bars", values: [70, 52, 64, 40, 22] }, href: "/blog/ads-that-pause-themselves/" },
-  { icon: Cloud, name: { en: "Serverless edge cloud", bn: "সার্ভারলেস এজ ক্লাউড" }, sub: { en: "Auto scale, CDN, ৳0 bandwidth", bn: "অটো স্কেল, CDN, ৳০ ব্যান্ডউইথ" }, metric: { kind: "dot", label: { en: "36ms", bn: "৩৬ms" } }, href: "/blog/serverless-edge-security/" },
-  { icon: ShieldCheck, name: { en: "Security and governance", bn: "সিকিউরিটি ও গভর্নেন্স" }, sub: { en: "Roles, IP block, time travel", bn: "রোল, IP ব্লক, টাইম ট্রাভেল" }, metric: { kind: "ring", pct: 99.9, label: "99.9%" }, href: "/blog/database-time-travel/" },
+  { icon: ChatsCircle, name: { en: "AI live reply", bn: "AI লাইভ রিপ্লাই" }, sub: { en: "Messenger, photos, sales", bn: "Messenger, ছবি, বিক্রি" }, kpi: { en: "Reply", bn: "রিপ্লাই" }, value: "2.1s", trend: [0.9, 0.76, 0.7, 0.58, 0.5, 0.42, 0.36, 0.3], href: "/blog/ai-sales-agent/" },
+  { icon: ChartBar, name: { en: "Business analytics", bn: "বিজনেস অ্যানালিটিক্স" }, sub: { en: "Revenue, profit, forecast", bn: "রেভিনিউ, প্রফিট, ফোরকাস্ট" }, kpi: { en: "Revenue", bn: "রেভিনিউ" }, value: "+18%", trend: [0.3, 0.42, 0.38, 0.55, 0.5, 0.68, 0.74, 0.86], href: "/blog/ai-accountant/" },
+  { icon: Sparkle, name: { en: "AI management", bn: "AI ম্যানেজমেন্ট" }, sub: { en: "Admin AI, picture search, captions", bn: "অ্যাডমিন AI, ছবি সার্চ, ক্যাপশন" }, kpi: { en: "Automated", bn: "অটোমেটেড" }, value: "86%", trend: [0.25, 0.34, 0.45, 0.5, 0.62, 0.7, 0.76, 0.82], href: "/blog/search-by-picture/" },
+  { icon: Megaphone, name: { en: "Ads and tracking", bn: "অ্যাড ও ট্র্যাকিং" }, sub: { en: "Facebook ads, Pixel, GTM, SEO", bn: "Facebook অ্যাড, Pixel, GTM, SEO" }, kpi: { en: "ROAS", bn: "ROAS" }, value: "4.2×", trend: [0.4, 0.38, 0.5, 0.47, 0.6, 0.58, 0.7, 0.8], href: "/blog/ads-that-pause-themselves/" },
+  { icon: Cloud, name: { en: "Serverless edge cloud", bn: "সার্ভারলেস এজ ক্লাউড" }, sub: { en: "Auto scale, CDN, ৳0 bandwidth", bn: "অটো স্কেল, CDN, ৳০ ব্যান্ডউইথ" }, kpi: { en: "p95", bn: "p95" }, value: "36ms", trend: [0.62, 0.55, 0.6, 0.48, 0.44, 0.4, 0.36, 0.32], href: "/blog/serverless-edge-security/" },
+  { icon: ShieldCheck, name: { en: "Security and governance", bn: "সিকিউরিটি ও গভর্নেন্স" }, sub: { en: "Roles, IP block, time travel", bn: "রোল, IP ব্লক, টাইম ট্রাভেল" }, kpi: { en: "Blocked", bn: "ব্লকড" }, value: "1,204", trend: [0.2, 0.3, 0.28, 0.42, 0.5, 0.56, 0.64, 0.78], href: "/blog/database-time-travel/" },
 ];
 
-function MetricView({ m, lang }: { m: Metric; lang: Lang }) {
-  if (m.kind === "ring") {
-    const c = 2 * Math.PI * 20;
-    return (
-      <span className="relative flex size-14 shrink-0 items-center justify-center">
-        <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden>
-          <circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" strokeWidth="3" />
-          <circle
-            cx="24"
-            cy="24"
-            r="20"
-            fill="none"
-            stroke="var(--signal)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            className="eco-ring"
-            style={{ strokeDasharray: c, ["--c" as string]: c, ["--to" as string]: c * (1 - m.pct / 100) }}
-          />
-        </svg>
-        <span className="font-mono text-[10px] text-fg">{m.label}</span>
-      </span>
-    );
-  }
-  if (m.kind === "bars") {
-    return (
-      <span className="flex h-10 shrink-0 items-end gap-1" aria-hidden>
-        {m.values.map((v, i) => (
-          <span key={i} className={`scene-bar w-2 rounded-t-sm ${i === m.values.length - 1 ? "bg-signal" : "bg-line-strong"}`} style={{ height: `${v}%`, animationDelay: `${i * 0.2}s` }} />
-        ))}
-      </span>
-    );
-  }
+/* Small trend line that draws itself when the card reveals, with a live end point */
+function Spark({ data, id }: { data: number[]; id: string }) {
+  const w = 76;
+  const h = 26;
+  const pts = data.map((v, i) => [(i / (data.length - 1)) * (w - 4) + 2, h - 3 - v * (h - 6)] as const);
+  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const area = `${line} L${pts[pts.length - 1][0].toFixed(1)},${h} L${pts[0][0].toFixed(1)},${h} Z`;
+  const [ex, ey] = pts[pts.length - 1];
   return (
-    <span className="flex shrink-0 flex-col items-center gap-1">
-      <span className="pulse-dot flex size-8 items-center justify-center rounded-full bg-signal/15 text-signal">
-        <span className="size-2 rounded-full bg-signal" />
-      </span>
-      <span className="font-mono text-[10px] text-fg-3">{m.label[lang]}</span>
-    </span>
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden className="block overflow-visible">
+      <defs>
+        <linearGradient id={`spark-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--signal)" stopOpacity="0.28" />
+          <stop offset="1" stopColor="var(--signal)" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill={`url(#spark-${id})`} className="spark-area" />
+      <path d={line} fill="none" stroke="var(--signal)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="spark-line" />
+      <circle cx={ex} cy={ey} r="5" fill="var(--signal)" opacity="0.25" className="spark-halo" />
+      <circle cx={ex} cy={ey} r="2.2" fill="var(--signal)" className="spark-dot" />
+    </svg>
   );
 }
 
-function ModCard({ m, lang, i }: { m: Mod; lang: Lang; i: number }) {
+function ModCard({ m, lang, i, side }: { m: Mod; lang: Lang; i: number; side: "left" | "right" }) {
   return (
     <Link
       href={L(lang, m.href)}
       data-reveal
-      style={{ ["--d" as string]: i % 6 }}
-      className="group relative z-10 flex min-h-[88px] min-w-0 items-center gap-4 rounded-2xl border border-line bg-surface/95 p-4 backdrop-blur transition-colors duration-300 hover:border-line-strong hover:bg-raised"
+      data-eco-card
+      data-side={side}
+      style={{ ["--d" as string]: i }}
+      className="group relative z-10 flex min-h-[84px] min-w-0 items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-[border-color,background-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-line-strong hover:bg-raised"
     >
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated text-fg transition-colors duration-300 group-hover:text-signal">
-        <m.icon size={20} />
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-ink text-fg-2 transition-colors duration-300 group-hover:border-signal/40 group-hover:text-signal">
+        <m.icon size={18} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-semibold text-fg">{m.name[lang]}</span>
+        <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-fg">{m.name[lang]}</span>
         <span className="mt-0.5 block truncate text-[12px] text-fg-3">{m.sub[lang]}</span>
       </span>
-      <MetricView m={m.metric} lang={lang} />
+      <span className="flex shrink-0 flex-col items-end gap-1">
+        <span className="flex items-baseline gap-1.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-fg-3">{m.kpi[lang]}</span>
+          <span className="font-mono text-[13px] font-medium text-fg">{m.value}</span>
+        </span>
+        <Spark data={m.trend} id={`${side}${i}`} />
+      </span>
     </Link>
   );
 }
 
-export default function Ecosystem({ lang }: { lang: Lang }) {
+function Core({ lang }: { lang: Lang }) {
   const t = (en: string, bn: string) => (lang === "bn" ? bn : en);
-  const rows = LEFT.length;
+  return (
+    <div data-reveal className="relative flex aspect-square w-[272px] items-center justify-center md:w-[312px]">
+      {/* ambient glow */}
+      <span aria-hidden className="absolute -inset-[18%] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--signal)_16%,transparent)_0%,transparent_62%)]" />
+      {/* measured by the connector layer: lines end on this ring */}
+      <span data-eco-core aria-hidden className="absolute inset-0 rounded-full border border-line" />
+      {/* sweeping light arc on the outer ring */}
+      <span
+        aria-hidden
+        className="eco-sweep absolute inset-0 rounded-full"
+        style={{
+          background: "conic-gradient(from 0deg, transparent 0deg 250deg, color-mix(in srgb, var(--signal) 90%, transparent) 360deg)",
+          WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px))",
+          mask: "radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px))",
+        }}
+      />
+      {/* inner ring with twelve ticks, one per module */}
+      <span aria-hidden className="absolute inset-[11%] rounded-full border border-line-soft" />
+      <svg aria-hidden viewBox="0 0 100 100" className="eco-ticks absolute inset-[11%]">
+        {Array.from({ length: 12 }).map((_, k) => (
+          <line key={k} x1="50" y1="1.5" x2="50" y2="5" stroke="var(--line-strong)" strokeWidth="0.8" transform={`rotate(${k * 30} 50 50)`} />
+        ))}
+      </svg>
+      {/* glass core */}
+      <div
+        className="force-dark relative flex aspect-square w-[66%] flex-col items-center justify-center rounded-full border border-white/10 text-center shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_30px_80px_rgba(0,0,0,.45)]"
+        style={{ background: "radial-gradient(120% 120% at 50% 0%, #2a1611 0%, #140b09 55%, #0b0605 100%)" }}
+      >
+        <LogoMark size={38} className="h-[38px] w-auto" />
+        <p className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-white">AutoNovaQ</p>
+        <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-white/60">
+          <span className="pulse-dot size-1.5 rounded-full bg-[#8fdc9c] text-[#8fdc9c]" />
+          {t("12 modules live", "১২টি মডিউল চালু")}
+        </p>
+        <p className="mt-1 text-[11px] text-white/45">{t("One login · One database", "এক লগইন · এক ডাটাবেস")}</p>
+      </div>
+    </div>
+  );
+}
+
+export default function Ecosystem({ lang }: { lang: Lang }) {
   return (
     <div className="relative">
-      {/* Connector lines from every module to the core (desktop only) */}
-      <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden size-full lg:block">
-        {Array.from({ length: rows }).map((_, i) => {
-          const y = ((i + 0.5) / rows) * 100;
-          return (
-            <g key={i}>
-              <path d={`M31,${y} C40,${y} 42,50 50,50`} fill="none" stroke="var(--signal)" strokeOpacity=".45" strokeWidth="1" vectorEffect="non-scaling-stroke" className="draw-path" />
-              <path d={`M69,${y} C60,${y} 58,50 50,50`} fill="none" stroke="var(--signal)" strokeOpacity=".45" strokeWidth="1" vectorEffect="non-scaling-stroke" className="draw-path" />
-            </g>
-          );
-        })}
-      </svg>
-
-      <div className="grid items-center gap-4 lg:grid-cols-[1fr_minmax(280px,0.9fr)_1fr] lg:gap-8">
-        {/* Core */}
-        <div className="order-first flex justify-center py-6 lg:order-none lg:col-start-2 lg:row-start-1 lg:py-0">
-          <div data-reveal className="relative flex aspect-square w-[260px] items-center justify-center md:w-[300px]">
-            <span className="eco-spin absolute inset-0 rounded-full border border-dashed border-line-strong" />
-            <span className="eco-spin-rev absolute inset-[9%] rounded-full border border-line" />
-            <span className="eco-orbit absolute inset-0">
-              <span className="absolute left-1/2 top-0 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal shadow-[0_0_14px_var(--signal)]" />
-            </span>
-            <span className="eco-orbit-rev absolute inset-[9%]">
-              <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-fg-2" />
-            </span>
-            <div className="force-dark relative flex aspect-square w-[72%] flex-col items-center justify-center rounded-full border border-white/10 text-center shadow-[0_0_80px_rgba(236,126,98,.28)]" style={{ background: "radial-gradient(circle at 50% 30%, #3a1d16 0%, #1a0d0a 60%, #0b0605 100%)" }}>
-              <LogoMark size={44} className="h-11 w-auto" />
-              <p className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-white">AutoNovaQ</p>
-              <p className="label mt-1 text-white/55">Business OS</p>
-              <div className="mt-3 flex gap-1.5">
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/80">{t("One login", "এক লগইন")}</span>
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/80">{t("One database", "এক ডাটাবেস")}</span>
-              </div>
-            </div>
-          </div>
+      <EcoLines />
+      <div className="grid items-center gap-4 lg:grid-cols-[1fr_minmax(300px,0.85fr)_1fr] lg:gap-10">
+        <div className="order-first flex justify-center py-8 lg:order-none lg:col-start-2 lg:row-start-1 lg:py-0">
+          <Core lang={lang} />
         </div>
-
         <div className="grid gap-3 sm:grid-cols-2 lg:col-start-1 lg:row-start-1 lg:grid-cols-1">
           {LEFT.map((m, i) => (
-            <ModCard key={m.name.en} m={m} lang={lang} i={i} />
+            <ModCard key={m.name.en} m={m} lang={lang} i={i} side="left" />
           ))}
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:col-start-3 lg:row-start-1 lg:grid-cols-1">
           {RIGHT.map((m, i) => (
-            <ModCard key={m.name.en} m={m} lang={lang} i={i} />
+            <ModCard key={m.name.en} m={m} lang={lang} i={i} side="right" />
           ))}
         </div>
       </div>

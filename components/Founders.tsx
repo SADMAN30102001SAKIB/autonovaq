@@ -6,7 +6,6 @@ type Founder = {
   name: T;
   role: T;
   title: T;
-  tags: T[];
   bio: T;
   points: T[];
   links: { kind: "linkedin" | "facebook" | "web" | "phone"; label: T; href: string }[];
@@ -18,12 +17,6 @@ const FOUNDERS: Founder[] = [
     name: { en: "Sadman Sakib", bn: "সাদমান সাকিব" },
     role: { en: "Co-founder, AutoNovaQ", bn: "সহ-প্রতিষ্ঠাতা, AutoNovaQ" },
     title: { en: "Senior Software Engineer and Technical Lead", bn: "সিনিয়র সফটওয়্যার ইঞ্জিনিয়ার ও টেকনিক্যাল লিড" },
-    tags: [
-      { en: "RUET CSE", bn: "রুয়েট সিএসই" },
-      { en: "CTO @ Zargon", bn: "সিটিও @ জারগন" },
-      { en: "CTO @ MasterStitch", bn: "সিটিও @ মাস্টারস্টিচ" },
-      { en: "Nexus Future Fund", bn: "নেক্সাস ফিউচার ফান্ড" },
-    ],
     bio: {
       en: "Sadman Sakib is a Senior Software Engineer and Technical Lead at Hexa Agencies Limited, where he holds CTO level leadership roles across several of its companies, including Zargon and MasterStitch. With deep expertise in software architecture, product development and technical leadership, he drives innovation and builds scalable technology solutions.",
       bn: "সাদমান সাকিব হেক্সা এজেন্সিজ লিমিটেডের একজন সিনিয়র সফটওয়্যার ইঞ্জিনিয়ার এবং টেকনিক্যাল লিড। তিনি হেক্সা এজেন্সিজের অধীনস্থ একাধিক কোম্পানি যেমন জারগন (Zargon) এবং মাস্টারস্টিচ (MasterStitch)-এ সিটিও (CTO) পর্যায়ের নেতৃত্বমূলক ভূমিকা পালন করছেন। সফটওয়্যার আর্কিটেকচার, প্রোডাক্ট ডেভেলপমেন্ট এবং টেকনিক্যাল লিডারশিপে তার সুগভীর দক্ষতা দিয়ে তিনি উদ্ভাবন এবং স্কেলেবল প্রযুক্তিগত সলিউশন পরিচালনায় অগ্রণী ভূমিকা রাখছেন।",
@@ -45,12 +38,6 @@ const FOUNDERS: Founder[] = [
     name: { en: "MD Wariul Mohaimin", bn: "মো. ওয়ারিউল মোহাইমিন" },
     role: { en: "Co-founder, AutoNovaQ", bn: "সহ-প্রতিষ্ঠাতা, AutoNovaQ" },
     title: { en: "Senior Software Engineer and Technical Lead", bn: "সিনিয়র সফটওয়্যার ইঞ্জিনিয়ার ও টেকনিক্যাল লিড" },
-    tags: [
-      { en: "RUET CSE", bn: "রুয়েট সিএসই" },
-      { en: "CTO @ Zargon", bn: "সিটিও @ জারগন" },
-      { en: "CTO @ MasterStitch", bn: "সিটিও @ মাস্টারস্টিচ" },
-      { en: "SaaS Architect", bn: "স্যাস আর্কিটেক্ট" },
-    ],
     bio: {
       en: "MD Wariul Mohaimin is a Senior Software Engineer and Technical Lead at Hexa Agencies Limited, contributing to the development of several technology driven brands and platforms in the group. He holds CTO level leadership roles at companies such as Zargon and MasterStitch. Driven by a love for scalable systems, modern web technology and digital innovation, he focuses on building impactful software products and long term technology growth.",
       bn: "মো. ওয়ারিউল মোহাইমিন হেক্সা এজেন্সিজ লিমিটেডের একজন সিনিয়র সফটওয়্যার ইঞ্জিনিয়ার এবং টেকনিক্যাল লিড, যেখানে তিনি প্রতিষ্ঠানের অধীনে থাকা একাধিক প্রযুক্তি-চালিত ব্র্যান্ড এবং প্ল্যাটফর্মের উন্নয়নে অবদান রাখছেন। তিনি হেক্সা এজেন্সিজের অধীনে থাকা বেশ কয়েকটি কোম্পানিতে (যেমন জারগন এবং মাস্টারস্টিচ) সিটিও (CTO) স্তরের নেতৃত্বমূলক ভূমিকা পালন করছেন। স্কেলেবল সিস্টেম, আধুনিক ওয়েব প্রযুক্তি এবং ডিজিটাল উদ্ভাবনের প্রতি ভালোবাসার কারণে তিনি প্রধানত প্রভাবশালী সফটওয়্যার প্রোডাক্ট এবং দীর্ঘমেয়াদী প্রযুক্তির প্রসারে মনোনিবেশ করে থাকেন।",
@@ -75,23 +62,11 @@ export function Founders({ lang }: { lang: Lang }) {
     <div className="grid gap-4 lg:grid-cols-2">
       {FOUNDERS.map((f, i) => (
         <article key={f.initials} data-reveal style={{ ["--d" as string]: i }} className="flex flex-col rounded-3xl border border-line bg-surface p-6 md:p-8">
-          <div className="flex items-center gap-4">
-            <span className="force-dark flex size-16 shrink-0 items-center justify-center rounded-2xl text-[22px] font-semibold text-white" style={{ background: "radial-gradient(circle at 30% 20%, #e8694c, #5e1d13 70%)" }}>
-              {f.initials}
-            </span>
-            <div className="min-w-0">
-              <h3 className="title-1 text-fg">{f.name[lang]}</h3>
-              <p className="text-[14px] text-signal">{f.role[lang]}</p>
-              <p className="text-[13px] text-fg-3">{f.title[lang]}</p>
-            </div>
+          <div>
+            <h3 className="title-1 text-fg">{f.name[lang]}</h3>
+            <p className="mt-1 text-[14px] text-signal">{f.role[lang]}</p>
+            <p className="text-[13px] text-fg-3">{f.title[lang]}</p>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {f.tags.map((tg) => (
-              <li key={tg.en} className="rounded-full border border-line px-3 py-1 text-[12px] text-fg-2">
-                {tg[lang]}
-              </li>
-            ))}
-          </ul>
           <p className="body-2 mt-6 text-fg-2">{f.bio[lang]}</p>
           <ul className="mt-6 flex flex-col gap-2">
             {f.points.map((p) => (

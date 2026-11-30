@@ -287,10 +287,17 @@ details[open] .faq-icon { transform: rotate(45deg); }
 }
 
 /* ---------- Ecosystem hub ---------- */
-.eco-ring { stroke-dashoffset: var(--c); transition: stroke-dashoffset 1600ms var(--ease) 200ms; }
-.is-in .eco-ring { stroke-dashoffset: var(--to); }
-.eco-spin { animation: ecoSpin 60s linear infinite; }
-.eco-spin-rev { animation: ecoSpin 90s linear infinite reverse; }
-.eco-orbit { animation: ecoSpin 14s linear infinite; }
-.eco-orbit-rev { animation: ecoSpin 22s linear infinite reverse; }
+.eco-sweep { animation: ecoSpin 7s linear infinite; }
 @keyframes ecoSpin { to { transform: rotate(360deg); } }
+.eco-flow { animation: ecoFlow 1.6s linear infinite; }
+@keyframes ecoFlow { to { stroke-dashoffset: -24; } }
+
+/* KPI sparklines: draw on reveal, then a calm live pulse on the latest point */
+.spark-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1400ms var(--ease) calc(var(--d, 0) * 80ms + 250ms); }
+.is-in .spark-line { stroke-dashoffset: 0; }
+.spark-area { opacity: 0; transition: opacity 900ms var(--ease) calc(var(--d, 0) * 80ms + 900ms); }
+.is-in .spark-area { opacity: 1; }
+.spark-dot, .spark-halo { opacity: 0; transition: opacity 400ms var(--ease) calc(var(--d, 0) * 80ms + 1500ms); }
+.is-in .spark-dot { opacity: 1; }
+.is-in .spark-halo { opacity: .25; animation: sparkHalo 2.4s var(--ease) calc(var(--d, 0) * 80ms + 1600ms) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sparkHalo { 0% { transform: scale(.6); opacity: .45; } 100% { transform: scale(2.2); opacity: 0; } }
